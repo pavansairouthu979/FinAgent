@@ -139,6 +139,14 @@ def resolution_agent(policy, status):
         return options[scores.index(min(scores))]
 
 
+from complaints import model as corpus, match
+
+if corpus:
+    info["desc"] += (
+        f" CFPB index: {len(corpus['issues'])} records, {corpus['narratives']} narratives."
+    )
+
+
 def run(d):
     merchant, amount, status, new = transaction_agent(d.payment)
     policy = policy_agent(d.message)
@@ -146,6 +154,8 @@ def run(d):
         ["Transaction lookup", f"{merchant} · ${amount:.2f} · {status}"],
         ["Risk signals", "New device" if new else "Known device"],
     ]
+    if corpus:
+        rows.append(["CFPB context · informational only", match(d.message)])
     if policy:
         rows.extend(
             [

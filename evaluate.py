@@ -24,3 +24,23 @@ if __name__ == "__main__":
         hits += predicted == expected
         print(text, expected, predicted)
     print(f"{hits}/{len(cases)} matched")
+    from complaints import model
+
+    if model:
+        from sklearn.metrics import accuracy_score, f1_score
+        import json
+        from pathlib import Path
+
+        texts, targets, _, _ = zip(*model["test"])
+        pred = model["clf"].predict(model["encoder"].transform(texts))
+        stats = dict(
+            train=len(model["issues"]),
+            test=len(targets),
+            training_narratives=model["narratives"],
+            accuracy=accuracy_score(targets, pred),
+            macro_f1=f1_score(targets, pred, average="macro"),
+            routing_hits=hits,
+            routing_cases=len(cases),
+        )
+        Path("data/report.json").write_text(json.dumps(stats, indent=2))
+        print(stats)
