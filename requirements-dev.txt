@@ -1,0 +1,7 @@
+-r requirements.txt
+playwright
+nbclient
+ipykernel
+jupyterlab
+matplotlib
+pandas

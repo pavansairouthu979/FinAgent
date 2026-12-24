@@ -1,0 +1,9 @@
+{
+  "train": 7238,
+  "test": 2762,
+  "training_narratives": 0,
+  "accuracy": 0.9768283852280956,
+  "macro_f1": 0.5026556398991083,
+  "routing_hits": 12,
+  "routing_cases": 12
+}

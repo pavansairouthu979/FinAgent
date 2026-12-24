@@ -1,0 +1,99 @@
+{
+  "metrics": {
+    "recall_at_2": 0.8571428571428571,
+    "precision_at_2": 0.42857142857142855,
+    "citation": 0.8571428571428571,
+    "grounded": 1.0,
+    "seconds": 7.418,
+    "tool": 1.0,
+    "task": 1.0,
+    "escalation": 1.0,
+    "unsupported_fields": 0.0
+  },
+  "cases": [
+    {
+      "label": "Duplicate charge",
+      "category": "Duplicate charge",
+      "recall_at_2": 1,
+      "precision_at_2": 0.5,
+      "citation": 1,
+      "grounded": 1.0,
+      "seconds": 49.064,
+      "tool": 1,
+      "task": 1,
+      "escalation": 1
+    },
+    {
+      "label": "Failed payment",
+      "category": "Failed payment",
+      "recall_at_2": 1,
+      "precision_at_2": 0.5,
+      "citation": 1,
+      "grounded": 1.0,
+      "seconds": 0.042,
+      "tool": 1,
+      "task": 1,
+      "escalation": 1
+    },
+    {
+      "label": "Refund delay",
+      "category": "Refund delay",
+      "recall_at_2": 1,
+      "precision_at_2": 0.5,
+      "citation": 1,
+      "grounded": 1.0,
+      "seconds": 0.652,
+      "tool": 1,
+      "task": 1,
+      "escalation": 1
+    },
+    {
+      "label": "Unauthorized",
+      "category": "Unauthorized",
+      "recall_at_2": 1,
+      "precision_at_2": 0.5,
+      "citation": 1,
+      "grounded": 1.0,
+      "seconds": 0.687,
+      "tool": 1,
+      "task": 1,
+      "escalation": 1
+    },
+    {
+      "label": "Missing delivery",
+      "category": "Missing delivery",
+      "recall_at_2": 1,
+      "precision_at_2": 0.5,
+      "citation": 1,
+      "grounded": 1.0,
+      "seconds": 1.118,
+      "tool": 1,
+      "task": 1,
+      "escalation": 1
+    },
+    {
+      "label": "Receipt conflict",
+      "category": "Receipt conflict",
+      "recall_at_2": 1,
+      "precision_at_2": 0.5,
+      "citation": 1,
+      "grounded": 1.0,
+      "seconds": 0.061,
+      "tool": 1,
+      "task": 1,
+      "escalation": 1
+    },
+    {
+      "label": "Other",
+      "category": "Other",
+      "recall_at_2": 0,
+      "precision_at_2": 0.0,
+      "citation": 0,
+      "grounded": 1.0,
+      "seconds": 0.302,
+      "tool": 1,
+      "task": 1,
+      "escalation": 1
+    }
+  ]
+}
