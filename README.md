@@ -113,3 +113,20 @@ See [data sources](docs/DATA.md), [evaluation](docs/EVALUATION.md) and [delivery
 ## Boundaries
 
 Local educational prototype. Public demo credentials, a single-process rate limiter, serialized inference, basic masking, and automatic demo seeding make it unsuitable for production. Do not enter personal or financial information. Before deployment, remove demo access, isolate OCR, enforce edge request limits, configure TLS and managed identity, add database migrations and retention controls, and test concurrent reviews. Audit events are application records, not tamper-proof logs. No bank connection or payment processor is configured.
+
+## Train alternative intent models on Kaggle
+
+Download [notebook 06](notebooks/06_Kaggle_FinAgent.ipynb), import it into Kaggle, enable Internet and a T4 GPU, and run all cells. The notebook downloads and verifies the same Banking77 split. It includes the training code. Kaggle supplies CUDA PyTorch, so avoid installing the local CPU requirements in that notebook.
+
+Start with `MODELS = ['deberta-base']`. To compare several models, choose `['deberta-base', 'roberta', 'MiniLM']` before training. Additional choices include distilbert, deberta-large, setfit and TF-IDF. The larger DeBERTa option needs more memory. The SetFit implementation trains contrastive pairs and then a linear head. Only completed evaluations appear in the dashboard.
+
+Download FinAgent-models.zip from the notebook Output. Extract its data/experiments folder into the local data/experiments directory. Back up existing experiments first. Use the matching baseline artifacts if your ensemble includes them. Only load your own trusted checkpoints. Start the server from PowerShell with the name of a completed experiment.
+
+```powershell
+$env:INTENT_MODEL = "deberta-base"
+.\start.cmd
+```
+
+Set INTENT_MODEL to MiniLM to return to the default. Use ensemble to try the included calibrated MiniLM + TF-IDF vote without GPU training. A local data/experiments/ensemble/vote.json takes precedence over the included vote. The raw intent can still be overridden by the documented safety and routing rules. Changing the classifier does not rescore historical tickets.
+
+In a compatible GPU environment, use `python train_intents.py roberta --epochs 4 --batch 8` to train one model. Use `python intent_models.py MiniLM TF-IDF` to refit the calibrated vote. Scores, class order and confusion matrices go to data/experiments. After replacing a member, refit the ensemble before using it.

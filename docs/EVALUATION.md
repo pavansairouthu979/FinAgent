@@ -34,3 +34,9 @@ The saved experiment has 7,238 training rows and 2,762 test rows with zero train
 ## Verification
 
 Five pytest tests passed, with four dependency warnings. The lifecycle test covers all seven routes, isolation, masking internal notes, approval, repeat prevention and persisted balances. Chromium exercised sign-in, payment selection, a new ticket, follow-up, staff assignment, approval, evaluation and a 390px viewport width check. Tests use separate databases. The native SQLite path was exercised. The PostgreSQL Compose configuration was validated without running the stack.
+
+## Calibrated ensemble
+
+The MiniLM and TF-IDF probability distributions were temperature-scaled separately on the original validation split. Constrained minimization of validation log loss assigned 83.05% weight to MiniLM and 16.95% to TF-IDF. On 3,076 held-out questions the vote reached 93.47% accuracy, 93.70% macro precision, 93.47% macro recall and 93.45% macro F1. Validation macro F1 was 91.87%. See [metrics](ensemble/metrics.json), confusion matrices under ensemble/ and checkpoints/vote.json. The original test set has been used in multiple experiments. A fresh independent evaluation is needed for claims about deployment accuracy.
+
+The GPU options in notebook 06 have no published full training results yet. They are excluded from this comparison.

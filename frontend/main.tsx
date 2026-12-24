@@ -817,7 +817,7 @@ function Metrics({ data }: any) {
     <>
       <article>
         <h3>Banking77 · 77 intents</h3>
-        <p>Held-out customer questions · macro averages</p>
+        <p>Held-out customer questions · macro averages · Active model {data.active_model}</p>
         {Object.entries(data.bank_metrics || {}).map(([k, v]: any) => (
           <div key={k}>
             <h4>{k}</h4>

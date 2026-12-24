@@ -1,8 +1,9 @@
 from store import Session, Payment, select, dictionary
 from typing import TypedDict
-import os, re, json, time, joblib, threading
+import os, re, json, time, threading
 from functools import lru_cache
 from banking import D, embedder
+from intent_models import active, dataset, labels_for
 from build_vector_store import RULES
 from langgraph.graph import StateGraph, START, END
 from langchain_core.tools import tool
@@ -16,10 +17,10 @@ lock = threading.Lock()
 
 @lru_cache
 def ai():
-    metrics = json.loads((D / "bank_metrics.json").read_text())
-    name = max(metrics, key=lambda k: metrics[k]["validation"]["macro_f1"])
-    vector, clf = joblib.load(D / (name + ".joblib"))
-    return embedder(), vector, clf, name
+    name = os.getenv("INTENT_MODEL", "MiniLM")
+    encoder = embedder()
+    labels = labels_for(dataset()["train"])
+    return encoder, active(name, labels, encoder), labels, name
 
 
 @lru_cache
@@ -94,11 +95,9 @@ class State(TypedDict, total=False):
 
 def classify(st):
     msg = st["text"]
-    enc, vec, clf, name = ai()
-    probabilities = clf.predict_proba(
-        vec.transform([msg]) if vec else enc.encode([msg], normalize_embeddings=True)
-    )[0]
-    label = str(clf.classes_[probabilities.argmax()])
+    _, predict, labels, name = ai()
+    probabilities = predict([msg])[0]
+    label = labels[probabilities.argmax()]
     score = float(probabilities.max())
     mapping = {
         "transaction_charged_twice": "Duplicate charge",

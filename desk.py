@@ -341,11 +341,22 @@ def review(tid: int, a: Action, u=Depends(analyst), s=Depends(db)):
 
 @app.get("/api/metrics")
 def metrics(u=Depends(analyst)):
-    return {
+    from intent_models import ROOT, MODELS
+
+    result = {
         k: json.loads(Path("data/" + k + ".json").read_text())
         for k in ["report", "bank_metrics", "workflow"]
         if Path("data/" + k + ".json").exists()
     }
+
+    for name in (*MODELS, "ensemble"):
+        file = ROOT / name / "metrics.json"
+        if name == "ensemble" and not file.exists():
+            file = Path("docs/ensemble/metrics.json")
+        if file.exists():
+            result.setdefault("bank_metrics", {})[name] = json.loads(file.read_text())
+    result["active_model"] = os.getenv("INTENT_MODEL", "MiniLM")
+    return result
 
 
 @app.get("/api/library")

@@ -19,3 +19,5 @@ faiss-cpu==1.12.0
 python-multipart>=0.0.20
 Pillow>=11
 PyMuPDF>=1.26
+sentencepiece>=0.2,<0.3
+protobuf>=4,<7
